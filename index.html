@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro Foro 2025</title>
+  <style>
+    body {
+      background-color: #0d0d16;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .encabezado {
+      text-align: center;
+      padding: 40px 20px 20px;
+      background-color: #0d0d16;
+    }
+
+    .encabezado h2 {
+      font-size: 18px;
+      color: #ccc;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    .encabezado h1 {
+      font-size: 28px;
+      color: white;
+      margin: 10px 0;
+      line-height: 1.4;
+      font-weight: normal;
+    }
+
+    .encabezado .rojo {
+      color: #ff2c40;
+      font-weight: bold;
+    }
+
+    form {
+      max-width: 700px;
+      margin: 30px auto;
+      background-color: #1a1a2e;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255, 44, 64, 0.5);
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #e0e0e0;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #2d2d44;
+      color: white;
+    }
+
+    input::placeholder {
+      color: #aaaaaa;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 15px;
+      width: 100%;
+      background-color: #ff2c40;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #cc2333;
+    }
+
+    .section-title {
+      margin-top: 30px;
+      font-size: 18px;
+      border-bottom: 2px solid #ff2c40;
+      padding-bottom: 5px;
+    }
+
+    .success, .error {
+      text-align: center;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .success {
+      background-color: #2ecc71;
+      color: black;
+    }
+
+    .error {
+      background-color: #e74c3c;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <div class="encabezado">
+    <h2>REGISTRO FORO 2025</h2>
+    <h1>
+      LA <span class="rojo">INNOVACIÓN</span> COMO ACELERADOR<br />
+      DE LA <span class="rojo">TRANSFORMACIÓN</span>
+    </h1>
+  </div>
+
+  <!-- FORMULARIO -->
+  <form id="registroForm">
+    <div id="mensaje"></div>
+
+    <div class="section-title">Datos Personales</div>
+
+    <label for="tipoParticipante">Tipo de Participante</label>
+    <select id="tipoParticipante" required>
+      <option value="">Seleccione...</option>
+      <option value="estudiante">Estudiante</option>
+      <option value="externo">Externo / Empresa</option>
+    </select>
+
+    <label for="nombre">Nombre Completo</label>
+    <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required />
+
+    <label for="correo">Correo Electrónico</label>
+    <input type="email" id="correo" placeholder="Ej. correo@ejemplo.com" required />
+
+    <label for="telefono">Número de Teléfono</label>
+    <input type="tel" id="telefono" placeholder="Ej. 8441234567" required />
+
+    <label for="edad">Edad</label>
+    <input type="number" id="edad" min="15" max="100" required />
+
+    <label for="genero">Género</label>
+    <select id="genero" required>
+      <option value="">Seleccione...</option>
+      <option value="femenino">Femenino</option>
+      <option value="masculino">Masculino</option>
+      <option value="otro">Otro</option>
+      <option value="prefiero_no_decirlo">Prefiero no decirlo</option>
+    </select>
+
+    <!-- Estudiantes -->
+    <div id="datosAcademicos" style="display: none;">
+      <div class="section-title">Datos Académicos</div>
+
+      <label for="universidad">Universidad o Instituto</label>
+      <input type="text" id="universidad" placeholder="Ej. UAdeC" />
+
+      <label for="carrera">Carrera / Programa Académico</label>
+      <input type="text" id="carrera" placeholder="Ej. Ingeniería en Sistemas" />
+
+      <label for="semestre">Semestre / Año que cursa</label>
+      <input type="text" id="semestre" placeholder="Ej. 5to semestre" />
+
+      <label for="matricula">Matrícula (opcional)</label>
+      <input type="text" id="matricula" placeholder="Ej. 202112345" />
+    </div>
+
+    <!-- Externos -->
+    <div id="datosExternos" style="display: none;">
+      <div class="section-title">Datos Empresariales</div>
+
+      <label for="empresa">Empresa u Organización</label>
+      <input type="text" id="empresa" placeholder="Ej. Microsoft México" />
+
+      <label for="puesto">Cargo o Puesto</label>
+      <input type="text" id="puesto" placeholder="Ej. Gerente de Proyectos" />
+    </div>
+
+    <button type="submit">Registrarse</button>
+  </form>
+
+  <!-- FIREBASE SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <script>
+    // ✅ Configuración de Firebase
+    var firebaseConfig = {
+      apiKey: "AIzaSyAfMZbRaWcFT7wfZod9713YEdh5bP99hCE",
+      authDomain: "foro2025-536a5.firebaseapp.com",
+      projectId: "foro2025-536a5",
+      storageBucket: "foro2025-536a5.firebasestorage.app",
+      messagingSenderId: "820025627789",
+      appId: "1:820025627789:web:fec50a5a68c7aee8cb7ec4",
+      measurementId: "G-7Y1GKZQ7DE"
+    };
+
+    // 🔥 Inicializar Firebase
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.firestore();
+
+    const form = document.getElementById("registroForm");
+    const mensaje = document.getElementById("mensaje");
+
+    const tipoParticipante = document.getElementById("tipoParticipante");
+    const datosAcademicos = document.getElementById("datosAcademicos");
+    const datosExternos = document.getElementById("datosExternos");
+
+    tipoParticipante.addEventListener("change", function () {
+      if (this.value === "estudiante") {
+        datosAcademicos.style.display = "block";
+        datosExternos.style.display = "none";
+        // Hacer académicos requeridos
+        document.getElementById("universidad").required = true;
+        document.getElementById("carrera").required = true;
+        document.getElementById("semestre").required = true;
+        document.getElementById("empresa").required = false;
+        document.getElementById("puesto").required = false;
+      } else if (this.value === "externo") {
+        datosAcademicos.style.display = "none";
+        datosExternos.style.display = "block";
+        // Hacer empresariales requeridos
+        document.getElementById("empresa").required = true;
+        document.getElementById("puesto").required = true;
+        document.getElementById("universidad").required = false;
+        document.getElementById("carrera").required = false;
+        document.getElementById("semestre").required = false;
+      } else {
+        datosAcademicos.style.display = "none";
+        datosExternos.style.display = "none";
+      }
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const datos = {
+        tipoParticipante: tipoParticipante.value,
+        nombre: document.getElementById("nombre").value,
+        correo: document.getElementById("correo").value,
+        telefono: document.getElementById("telefono").value,
+        edad: parseInt(document.getElementById("edad").value),
+        genero: document.getElementById("genero").value,
+        fecha_registro: new Date()
+      };
+
+      // Agregar datos según tipo
+      if (tipoParticipante.value === "estudiante") {
+        datos.universidad = document.getElementById("universidad").value;
+        datos.carrera = document.getElementById("carrera").value;
+        datos.semestre = document.getElementById("semestre").value;
+        datos.matricula = document.getElementById("matricula").value;
+      }
+
+      if (tipoParticipante.value === "externo") {
+        datos.empresa = document.getElementById("empresa").value;
+        datos.puesto = document.getElementById("puesto").value;
+      }
+
+      db.collection("registros").add(datos)
+        .then(() => {
+          mensaje.innerHTML = '<div class="success">¡Registro exitoso!</div>';
+          form.reset();
+          datosAcademicos.style.display = "none";
+          datosExternos.style.display = "none";
+        })
+        .catch((error) => {
+          console.error("Error al registrar:", error);
+          mensaje.innerHTML = '<div class="error">Error al registrar. Intenta nuevamente.</div>';
+        });
+    });
+  </script>
+</body>
+</html>
